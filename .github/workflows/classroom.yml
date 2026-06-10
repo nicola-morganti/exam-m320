@@ -1,0 +1,209 @@
+name: Autograding Tests
+on:
+  push:
+  workflow_dispatch:
+  repository_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: produkt_name_preis
+        id: t01
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_produkt_speichert_name_und_preis
+          command: python -m pytest "tests/test_webshop.py::test_produkt_speichert_name_und_preis" -q
+          timeout: 1
+          max-score: 1
+      - name: produkt_negativer_preis
+        id: t02
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_produkt_negativer_preis_wirft_valueerror
+          command: python -m pytest "tests/test_webshop.py::test_produkt_negativer_preis_wirft_valueerror" -q
+          timeout: 1
+          max-score: 1
+      - name: produkt_versand_null
+        id: t03
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_produkt_versandkosten_basis_ist_null
+          command: python -m pytest "tests/test_webshop.py::test_produkt_versandkosten_basis_ist_null" -q
+          timeout: 1
+          max-score: 1
+      - name: produkt_beschreibung
+        id: t04
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_produkt_beschreibung_enthaelt_name_und_preis
+          command: python -m pytest "tests/test_webshop.py::test_produkt_beschreibung_enthaelt_name_und_preis" -q
+          timeout: 1
+          max-score: 1
+      - name: phys_ist_produkt
+        id: t05
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_physisches_produkt_ist_produkt
+          command: python -m pytest "tests/test_webshop.py::test_physisches_produkt_ist_produkt" -q
+          timeout: 1
+          max-score: 1
+      - name: phys_versand_gewicht
+        id: t06
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_physisches_produkt_versand_nach_gewicht
+          command: python -m pytest "tests/test_webshop.py::test_physisches_produkt_versand_nach_gewicht" -q
+          timeout: 1
+          max-score: 1
+      - name: phys_beschreibung_gewicht
+        id: t07
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_physisches_produkt_beschreibung_enthaelt_gewicht
+          command: python -m pytest "tests/test_webshop.py::test_physisches_produkt_beschreibung_enthaelt_gewicht" -q
+          timeout: 1
+          max-score: 1
+      - name: digital_ist_produkt
+        id: t08
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_digitales_produkt_ist_produkt
+          command: python -m pytest "tests/test_webshop.py::test_digitales_produkt_ist_produkt" -q
+          timeout: 1
+          max-score: 1
+      - name: digital_kein_versand
+        id: t09
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_digitales_produkt_kein_versand
+          command: python -m pytest "tests/test_webshop.py::test_digitales_produkt_kein_versand" -q
+          timeout: 1
+          max-score: 1
+      - name: position_zwischensumme
+        id: t10
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellposition_zwischensumme
+          command: python -m pytest "tests/test_webshop.py::test_bestellposition_zwischensumme" -q
+          timeout: 1
+          max-score: 1
+      - name: position_versand_delegiert
+        id: t11
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellposition_versandkosten_delegiert_und_mal_menge
+          command: python -m pytest "tests/test_webshop.py::test_bestellposition_versandkosten_delegiert_und_mal_menge" -q
+          timeout: 1
+          max-score: 1
+      - name: position_menge_valueerror
+        id: t12
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellposition_menge_unter_eins_wirft_valueerror
+          command: python -m pytest "tests/test_webshop.py::test_bestellposition_menge_unter_eins_wirft_valueerror" -q
+          timeout: 1
+          max-score: 1
+      - name: bestellung_anzahl
+        id: t13
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellung_anzahl_positionen
+          command: python -m pytest "tests/test_webshop.py::test_bestellung_anzahl_positionen" -q
+          timeout: 1
+          max-score: 1
+      - name: bestellung_overflow
+        id: t14
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellung_sechste_position_wirft_overflowerror
+          command: python -m pytest "tests/test_webshop.py::test_bestellung_sechste_position_wirft_overflowerror" -q
+          timeout: 1
+          max-score: 1
+      - name: bestellung_indexerror
+        id: t15
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellung_position_holen_ungueltig_wirft_indexerror
+          command: python -m pytest "tests/test_webshop.py::test_bestellung_position_holen_ungueltig_wirft_indexerror" -q
+          timeout: 1
+          max-score: 1
+      - name: bestellung_gesamtbetrag
+        id: t16
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_bestellung_gesamtbetrag_inkl_versand
+          command: python -m pytest "tests/test_webshop.py::test_bestellung_gesamtbetrag_inkl_versand" -q
+          timeout: 1
+          max-score: 1
+      - name: kunde_name_email
+        id: t17
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_kunde_speichert_name_und_email
+          command: python -m pytest "tests/test_webshop.py::test_kunde_speichert_name_und_email" -q
+          timeout: 1
+          max-score: 1
+      - name: kunde_anzahl
+        id: t18
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_kunde_anzahl_bestellungen
+          command: python -m pytest "tests/test_webshop.py::test_kunde_anzahl_bestellungen" -q
+          timeout: 1
+          max-score: 1
+      - name: kunde_rueckreferenz
+        id: t19
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_kunde_bestellung_rueckreferenz_ist_zweiseitig
+          command: python -m pytest "tests/test_webshop.py::test_kunde_bestellung_rueckreferenz_ist_zweiseitig" -q
+          timeout: 1
+          max-score: 1
+      - name: kunde_overflow
+        id: t20
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: test_kunde_elfte_bestellung_wirft_overflowerror
+          command: python -m pytest "tests/test_webshop.py::test_kunde_elfte_bestellung_wirft_overflowerror" -q
+          timeout: 1
+          max-score: 1
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          T01_RESULTS: "${{ steps.t01.outputs.result }}"
+          T02_RESULTS: "${{ steps.t02.outputs.result }}"
+          T03_RESULTS: "${{ steps.t03.outputs.result }}"
+          T04_RESULTS: "${{ steps.t04.outputs.result }}"
+          T05_RESULTS: "${{ steps.t05.outputs.result }}"
+          T06_RESULTS: "${{ steps.t06.outputs.result }}"
+          T07_RESULTS: "${{ steps.t07.outputs.result }}"
+          T08_RESULTS: "${{ steps.t08.outputs.result }}"
+          T09_RESULTS: "${{ steps.t09.outputs.result }}"
+          T10_RESULTS: "${{ steps.t10.outputs.result }}"
+          T11_RESULTS: "${{ steps.t11.outputs.result }}"
+          T12_RESULTS: "${{ steps.t12.outputs.result }}"
+          T13_RESULTS: "${{ steps.t13.outputs.result }}"
+          T14_RESULTS: "${{ steps.t14.outputs.result }}"
+          T15_RESULTS: "${{ steps.t15.outputs.result }}"
+          T16_RESULTS: "${{ steps.t16.outputs.result }}"
+          T17_RESULTS: "${{ steps.t17.outputs.result }}"
+          T18_RESULTS: "${{ steps.t18.outputs.result }}"
+          T19_RESULTS: "${{ steps.t19.outputs.result }}"
+          T20_RESULTS: "${{ steps.t20.outputs.result }}"
+        with:
+          runners: t01,t02,t03,t04,t05,t06,t07,t08,t09,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20
